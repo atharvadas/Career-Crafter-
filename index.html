@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Career Crafter — India's smart career guidance platform. Discover your ideal career path through science-backed assessments, personalised roadmaps, and skill gap analysis."/>
+<meta name="keywords" content="career guidance, career assessment, career roadmap, skill gap, career path India"/>
+<title>Career Crafter — Find Your Career Path with Clarity</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #FFFFFF;
+  --ink2: #FAFAF8;
+  --cream: #05050A;
+  --white: rgba(255, 255, 255, 0.03);
+  --accent: #7B6FF0;
+  --accent2: #9b8bfc;
+  --green: #2ecc8a;
+  --green-light: rgba(46, 204, 138, 0.15);
+  --border: rgba(255, 255, 255, 0.1);
+  --muted: rgba(255, 255, 255, 0.55);
+  --card: rgba(255, 255, 255, 0.03);
+  --section-bg: transparent;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#f1f1f1}
+::-webkit-scrollbar-thumb{background:#c4c4d4;border-radius:6px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(5,5,10,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  padding:0 5%;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.nav-logo{
+  display:flex;align-items:center;gap:0.6rem;
+  text-decoration:none;font-weight:800;font-size:1.2rem;color:var(--ink);
+  letter-spacing:-0.02em;
+}
+.nav-logo-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,#1a6b4a,#2ecc8a 60%,#3aa8d8);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:0.2rem;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:500;
+  padding:0.5rem 0.9rem;border-radius:8px;transition:all 0.2s;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,0.1)}
+.nav-actions{display:flex;align-items:center;gap:0.6rem}
+.btn-ghost{
+  text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:600;
+  padding:0.5rem 1.1rem;border-radius:8px;border:1.5px solid var(--border);
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-nav-cta{
+  text-decoration:none;color:#fff;font-size:.88rem;font-weight:700;
+  padding:0.55rem 1.3rem;border-radius:8px;
+  background:var(--accent);transition:all 0.2s;
+}
+.btn-nav-cta:hover{background:#4A3FD0;transform:translateY(-1px)}
+
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:0.4rem;background:none;border:none}
+.hamburger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all 0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;
+  background:var(--white);border-bottom:1px solid rgba(255,255,255,0.05);
+  padding:1rem 5%;z-index:999;flex-direction:column;gap:0.3rem;
+  box-shadow:0 8px 32px rgba(0,0,0,0.08);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:500;
+  padding:0.75rem 1rem;border-radius:10px;transition:background 0.2s;
+}
+.mobile-menu a:hover{background:rgba(255,255,255,0.1)}
+.mobile-menu .m-cta{background:var(--accent);color:#fff;font-weight:700;text-align:center;margin-top:0.4rem}
+.mobile-menu .m-cta:hover{background:#4A3FD0}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:100px 5% 60px;text-align:center;position:relative;overflow:hidden;
+  background:transparent;
+  cursor:crosshair;
+}
+/* Dark vignette overlay so text stays readable over the neon tubes */
+.hero::before{
+  content:'';
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, rgba(5,5,10,0.55) 100%),
+    linear-gradient(to bottom, rgba(5,5,10,0.35) 0%, transparent 30%, transparent 70%, rgba(5,5,10,0.6) 100%);
+}
+/* Hint text for interaction */
+.hero::after{
+  content:'✦ Click anywhere to change colours';
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-size:.72rem;color:rgba(255,255,255,0.3);letter-spacing:.12em;
+  text-transform:uppercase;pointer-events:none;z-index:3;
+  animation:pulse-hint 3s ease-in-out infinite;
+}
+@keyframes pulse-hint{0%,100%{opacity:.3}50%{opacity:.7}}
+.hero-content{position:relative;z-index:2;max-width:800px;margin:0 auto}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:100px;padding:0.4rem 1rem 0.4rem 0.6rem;
+  font-size:.78rem;font-weight:600;color:var(--muted);
+  margin-bottom:2rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  animation:fadeUp 0.6s 0.1s ease both;
+}
+.hero-badge-dot{
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,#2ecc8a,#3aa8d8);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;
+}
+.hero h1{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(2.8rem,6vw,5rem);
+  line-height:1.08;letter-spacing:-0.03em;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.6s 0.2s ease both;
+}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.15rem);color:var(--muted);
+  max-width:560px;margin:0 auto 2.5rem;font-weight:400;
+  animation:fadeUp 0.6s 0.35s ease both;
+}
+.hero-actions{
+  display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 0.6s 0.5s ease both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--accent);color:#fff;text-decoration:none;
+  font-weight:700;font-size:.95rem;padding:0.85rem 2rem;border-radius:12px;
+  transition:all 0.25s;box-shadow:0 4px 16px rgba(91,79,232,0.3);border:none;cursor:pointer;
+  font-family:inherit;
+}
+.btn-primary:hover{background:#4A3FD0;transform:translateY(-2px);box-shadow:0 8px 24px rgba(91,79,232,0.4)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--card);color:var(--ink);text-decoration:none;
+  font-weight:600;font-size:.95rem;padding:0.85rem 2rem;border-radius:12px;
+  border:1.5px solid var(--border);transition:all 0.25s;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* Hero stats strip */
+.hero-stats{
+  display:flex;align-items:center;justify-content:center;gap:2.5rem;
+  margin-top:3.5rem;flex-wrap:wrap;
+  animation:fadeUp 0.6s 0.65s ease both;
+}
+.hero-stat{text-align:center}
+.hero-stat-num{
+  font-family:'Instrument Serif',serif;
+  font-size:1.8rem;font-weight:400;color:var(--ink);letter-spacing:-0.02em;
+}
+.hero-stat-label{font-size:.75rem;color:var(--muted);font-weight:500}
+.hero-stat-div{width:1px;height:36px;background:var(--border)}
+
+/* ── TRUSTED BY ── */
+.trusted-bar{
+  background:var(--cream);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:1.5rem 5%;text-align:center;
+  position:relative;z-index:1;
+}
+.trusted-label{font-size:.72rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);font-weight:600;margin-bottom:1rem}
+.trusted-logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2rem 3rem}
+.trusted-logos span{
+  font-family:'Instrument Serif',serif;font-size:1.1rem;
+  color:#C0C0CC;letter-spacing:-0.01em;font-weight:400;
+}
+
+/* ── SECTIONS ── */
+section{padding:5rem 5%;position:relative;z-index:1;background:var(--cream)}
+.section-tag{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--accent);background:#EEEDFB;border-radius:100px;
+  padding:0.3rem 0.85rem;margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(1.9rem,3.5vw,2.8rem);letter-spacing:-0.03em;line-height:1.15;
+  margin-bottom:0.8rem;
+}
+.section-title em{color:var(--accent);font-style:italic}
+.section-sub{font-size:.97rem;color:var(--muted);line-height:1.7;max-width:520px}
+
+/* ── HOW IT WORKS ── */
+#how{background:transparent}
+.how-header{text-align:center;margin-bottom:3.5rem}
+.how-header .section-sub{margin:0 auto}
+.steps-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;position:relative;
+}
+.steps-grid::before{
+  content:'';position:absolute;top:52px;left:calc(12.5% + 24px);right:calc(12.5% + 24px);
+  height:2px;background:linear-gradient(90deg,var(--accent),#a78bfa);
+  border-radius:2px;z-index:0;
+}
+.step-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:2rem 1.5rem;text-align:center;position:relative;z-index:1;
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.step-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.08)}
+.step-circle{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:800;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.2rem;box-shadow:0 4px 16px rgba(91,79,232,0.3);
+}
+.step-card h3{font-size:.97rem;font-weight:700;margin-bottom:0.5rem;color:var(--ink)}
+.step-card p{font-size:.84rem;color:var(--muted);line-height:1.6}
+
+/* ── FEATURES ── */
+#features{background:var(--card)}
+.features-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.feature-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.feature-item{display:flex;gap:1rem;align-items:flex-start}
+.feature-icon-wrap{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.feature-item h4{font-size:.92rem;font-weight:700;margin-bottom:0.3rem;color:var(--ink)}
+.feature-item p{font-size:.84rem;color:var(--muted);line-height:1.6}
+.feature-visual{
+  background:var(--ink2);border-radius:24px;padding:2rem;
+  min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;
+  position:relative;overflow:hidden;
+}
+.feature-visual::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 20%,rgba(91,79,232,0.3),transparent 60%),
+             radial-gradient(ellipse at 80% 80%,rgba(22,163,74,0.2),transparent 60%);
+}
+.fv-header{position:relative;z-index:1;margin-bottom:1.2rem}
+.fv-title{font-family:'Instrument Serif',serif;font-size:1.1rem;color:#fff;margin-bottom:0.2rem}
+.fv-sub{font-size:.72rem;color:rgba(255,255,255,0.4)}
+.path-nodes{display:flex;flex-direction:column;gap:0.6rem;position:relative;z-index:1}
+.path-node{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px;padding:0.7rem 1rem;
+  color:rgba(255,255,255,0.75);font-size:.82rem;
+  display:flex;align-items:center;gap:0.7rem;
+}
+.path-node.done{background:rgba(22,163,74,0.15);border-color:rgba(22,163,74,0.3);color:#fff}
+.path-node.active{background:rgba(91,79,232,0.2);border-color:rgba(91,79,232,0.4);color:#fff}
+.pn-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ── STATS ── */
+.stats-section{background:linear-gradient(135deg,var(--ink2) 0%,#2D1B69 100%);padding:4rem 5%}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-item{}
+.stat-num{
+  font-family:'Instrument Serif',serif;font-size:2.8rem;
+  color:#fff;letter-spacing:-0.03em;margin-bottom:0.3rem;
+}
+.stat-num span{color:#7B6FF0}
+.stat-label{font-size:.82rem;color:rgba(255,255,255,0.55);font-weight:500}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:transparent}
+.testi-header{text-align:center;margin-bottom:3rem}
+.testi-header .section-sub{margin:0 auto}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.8rem;
+  transition:transform 0.25s,box-shadow 0.25s;position:relative;
+}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.07)}
+.testi-card::before{
+  content:'"';position:absolute;top:1rem;right:1.5rem;
+  font-family:'Instrument Serif',serif;font-size:4rem;
+  color:var(--border);line-height:1;
+}
+.stars{color:#FBBF24;font-size:.85rem;letter-spacing:2px;margin-bottom:0.8rem}
+.testi-text{font-size:.88rem;color:var(--ink2);line-height:1.7;margin-bottom:1.2rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:0.8rem}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Instrument Serif',serif;font-size:1rem;font-weight:400;color:#fff;
+  flex-shrink:0;
+}
+.testi-name{font-size:.85rem;font-weight:700;color:var(--ink)}
+.testi-role{font-size:.75rem;color:var(--muted)}
+
+/* ── CAREERS PREVIEW ── */
+#careers-preview{background:var(--card)}
+.careers-header{text-align:center;margin-bottom:3rem}
+.careers-header .section-sub{margin:0 auto}
+.careers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2rem}
+.career-card{
+  border:1.5px solid var(--border);border-radius:16px;padding:1.4rem;
+  transition:all 0.25s;cursor:pointer;text-decoration:none;color:inherit;
+  display:block;
+}
+.career-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 28px rgba(91,79,232,0.1)}
+.career-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:0.9rem}
+.career-title{font-size:.92rem;font-weight:700;margin-bottom:0.3rem;color:var(--ink)}
+.career-desc{font-size:.78rem;color:var(--muted);line-height:1.5;margin-bottom:0.8rem}
+.career-growth{font-size:.73rem;font-weight:700;color:var(--green);display:flex;align-items:center;gap:0.3rem}
+
+/* ── FAQ ── */
+#faq{background:transparent}
+.faq-layout{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
+.faq-wrap{display:flex;flex-direction:column;gap:0}
+.faq-item{border-bottom:1px solid rgba(255,255,255,0.05)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 0;cursor:pointer;font-size:.92rem;font-weight:600;color:var(--ink);
+  user-select:none;gap:1rem;
+}
+.faq-arrow{
+  width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;flex-shrink:0;transition:all 0.3s;color:var(--muted);
+}
+.faq-item.open .faq-arrow{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;font-size:.87rem;color:var(--muted);
+  line-height:1.7;transition:max-height 0.4s ease,padding 0.3s;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.1rem}
+
+/* ── ABOUT ── */
+#aboutus{background:var(--card)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.value-card{background:transparent;border-radius:14px;padding:1.2rem}
+.value-icon{font-size:1.3rem;margin-bottom:0.5rem}
+.value-title{font-size:.85rem;font-weight:700;margin-bottom:0.2rem;color:var(--ink)}
+.value-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+.about-image-placeholder{
+  background:linear-gradient(135deg,#EEEDFB,#F0FDF4);
+  border-radius:24px;min-height:400px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1rem;text-align:center;padding:2rem;
+  border:1px solid var(--border);
+}
+.about-image-placeholder .big-icon{font-size:3rem}
+.about-image-placeholder p{font-size:.85rem;color:var(--muted);max-width:260px;line-height:1.6}
+
+/* ── CTA BANNER ── */
+.cta-section{background:linear-gradient(135deg,#0D0D14 0%,#1a0a3d 50%,#0D0D14 100%);padding:6rem 5%;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(91,79,232,0.2),transparent 70%);
+  pointer-events:none;
+}
+.cta-section h2{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(2rem,4vw,3.2rem);color:#fff;
+  letter-spacing:-0.03em;margin-bottom:1rem;position:relative;z-index:1;
+}
+.cta-section h2 em{color:#a78bfa;font-style:italic}
+.cta-section p{color:rgba(255,255,255,0.55);font-size:.95rem;margin-bottom:2rem;position:relative;z-index:1}
+.cta-section .btn-primary{position:relative;z-index:1;font-size:1rem;padding:1rem 2.5rem}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:3.5rem 5% 2rem;color:rgba(255,255,255,0.7)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand{}
+.footer-logo{
+  display:flex;align-items:center;gap:0.6rem;text-decoration:none;
+  font-weight:800;font-size:1.1rem;color:#fff;margin-bottom:0.8rem;
+}
+.footer-logo span{color:#a78bfa}
+.footer-tagline{font-size:.83rem;line-height:1.6;color:rgba(255,255,255,0.45);max-width:260px}
+.footer-col h4{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,0.35);margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.footer-col ul a{text-decoration:none;color:rgba(255,255,255,0.55);font-size:.84rem;transition:color 0.2s}
+.footer-col ul a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);padding-top:1.8rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,0.3)}
+.footer-bottom-links{display:flex;gap:1.5rem}
+.footer-bottom-links a{text-decoration:none;color:rgba(255,255,255,0.35);font-size:.78rem;transition:color 0.2s}
+.footer-bottom-links a:hover{color:#fff}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── TUBES CANVAS ── */
+#tubes-canvas{
+  position:fixed;top:0;left:0;
+  width:100vw !important;height:100vh !important;
+  z-index:0;
+  pointer-events:none; /* canvas intercepts mouse natively via Three.js */
+  touch-action:none;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+/* Once JS marks hero as loaded, fade canvas in */
+
+#tubes-canvas.visible { opacity:1; }
+
+/* Hero cursor hint pulse */
+@keyframes pulse-hint{0%,100%{opacity:.25}50%{opacity:.65}}
+
+/* Smooth fade for sections below hero — they sit on top of fixed canvas */
+.trusted-bar,section,footer,.stats-section,.cta-section{
+  position:relative;z-index:1;
+}
+/* Only hero is transparent — everything else blocks canvas */
+.hero{
+  position:relative;z-index:1;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid::before{display:none}
+  .features-layout{grid-template-columns:1fr}
+  .feature-visual{min-height:280px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .careers-grid{grid-template-columns:repeat(2,1fr)}
+  .faq-layout{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links,.nav-actions{display:none}
+  .hamburger{display:flex}
+  .steps-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .careers-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:1.5rem}
+  .hero-stat-div{display:none}
+  .about-values{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<!-- Interactive Tubes Canvas (Full Page) -->
+<canvas id="tubes-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; touch-action: none;"></canvas>
+
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🎯</div>
+    Career<span>Crafter</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#aboutus">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn-ghost" href="login.html">Log In</a>
+    <a class="btn-nav-cta" href="choose-role.html">Get Started Free →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#how" onclick="closeMenu()">How it works</a>
+  <a href="#features" onclick="closeMenu()">Features</a>
+  <a href="#testimonials" onclick="closeMenu()">Stories</a>
+  <a href="#faq" onclick="closeMenu()">FAQ</a>
+  <a href="#aboutus" onclick="closeMenu()">About</a>
+  <a href="login.html">Log In</a>
+  <a href="choose-role.html" class="m-cta">Get Started Free →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero" onclick="randomiseTubes(event)">
+  <!-- hero-bg removed: canvas provides the visual background -->
+  <div class="hero-content" style="z-index: 2; pointer-events: none; position:relative;">
+    <div class="hero-badge" style="pointer-events: auto;">
+      <div class="hero-badge-dot">🎯</div>
+      <span>Science-backed career guidance for India's next generation</span>
+    </div>
+    <h1 style="pointer-events: auto;">Find Your Career Path with <em>Clarity</em>, Not Confusion</h1>
+    <p class="hero-sub" style="pointer-events: auto;">Career Crafter maps your unique skills, interests, and goals into a personalised roadmap — backed by real psychology research, not guesswork.</p>
+    <div class="hero-actions" style="pointer-events: auto;">
+      <a href="choose-role.html" class="btn-primary">Start For Free — Takes 5 Min →</a>
+      <a href="#how" class="btn-secondary">See How It Works</a>
+    </div>
+    <div class="hero-stats" style="pointer-events: auto;">
+      <div class="hero-stat">
+        <div class="hero-stat-num">10+</div>
+        <div class="hero-stat-label">Career Paths Mapped</div>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">40</div>
+        <div class="hero-stat-label">Assessment Questions</div>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Research Frameworks</div>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Free to Use</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TRUSTED BY -->
+<div class="trusted-bar">
+  <p class="trusted-label">Trusted by students from leading institutions</p>
+  <div class="trusted-logos">
+    <span>IIT Pune</span>
+    <span>VIT</span>
+    <span>COEP</span>
+    <span>Symbiosis</span>
+    <span>PICT</span>
+    <span>MIT-WPU</span>
+    <span>Savitribai Phule University</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-header">
+    <div class="section-tag reveal">⚡ How It Works</div>
+    <h2 class="section-title reveal">Four steps to your <em>ideal career</em></h2>
+    <p class="section-sub reveal">No fluff, no overwhelm. A clear, structured path built around who you actually are — not who someone thinks you should be.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-circle">01</div>
+      <h3>Create Your Profile</h3>
+      <p>Tell us your background, education, skills, and what kind of work excites you. Takes under 5 minutes.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-circle">02</div>
+      <h3>Take the Assessment</h3>
+      <p>Our 40-question test — based on Holland's RIASEC model and Gardner's Intelligence theory — pinpoints your strengths.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-circle">03</div>
+      <h3>Get Your Roadmap</h3>
+      <p>Receive a personalised step-by-step plan with skills, certifications, courses and milestones to reach your goal.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-circle">04</div>
+      <h3>Track & Grow</h3>
+      <p>Set goals, log progress, close skill gaps, and adapt your plan as you grow. Your roadmap evolves with you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-layout">
+    <div>
+      <div class="section-tag reveal">✨ Features</div>
+      <h2 class="section-title reveal">Everything you need to <em>navigate</em> your career</h2>
+      <div class="feature-list">
+        <div class="feature-item reveal">
+          <div class="feature-icon-wrap" style="background:#EEEDFB">🎯</div>
+          <div>
+            <h4>Science-Backed Career Matching</h4>
+            <p>We use Holland's RIASEC model and Gardner's Multiple Intelligences framework — the same tools used by the US Department of Labor — to match you to careers you'll actually thrive in.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon-wrap" style="background:#DCFCE7">🗺️</div>
+          <div>
+            <h4>Detailed Career Roadmaps</h4>
+            <p>Step-by-step roadmaps for 10+ tech careers — complete with skill requirements, certifications, recommended courses, timelines, and salary expectations.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon-wrap" style="background:#FEF3C7">📊</div>
+          <div>
+            <h4>Live Skill Gap Analysis</h4>
+            <p>See exactly which skills you're missing for your target career — with a visual checklist that updates in real time as you add skills to your profile.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon-wrap" style="background:#DBEAFE">🤖</div>
+          <div>
+            <h4>AI Career Assistant</h4>
+            <p>Ask our Claude-powered chatbot anything about careers, roadmaps, skills to learn, or salary expectations — available 24/7, always free.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-visual reveal">
+      <div class="fv-header">
+        <div class="fv-title">Your Career Roadmap</div>
+        <div class="fv-sub">AI Engineer · 18–24 months · Updated today</div>
+      </div>
+      <div class="path-nodes">
+        <div class="path-node done">
+          <div class="pn-dot" style="background:#22c55e"></div>
+          ✅ Complete Python Fundamentals
+        </div>
+        <div class="path-node done">
+          <div class="pn-dot" style="background:#22c55e"></div>
+          ✅ Build a Data Portfolio Project
+        </div>
+        <div class="path-node active">
+          <div class="pn-dot" style="background:#7B6FF0"></div>
+          🔄 Google ML Certificate — In Progress
+        </div>
+        <div class="path-node">
+          <div class="pn-dot" style="background:rgba(255,255,255,0.2)"></div>
+          ○ Deep Learning Specialisation
+        </div>
+        <div class="path-node">
+          <div class="pn-dot" style="background:rgba(255,255,255,0.2)"></div>
+          ○ Apply to Junior AI Engineer Roles
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num">10<span>+</span></div>
+      <div class="stat-label">Career Paths Available</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">40<span>Q</span></div>
+      <div class="stat-label">Psychometric Assessment</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">3<span>x</span></div>
+      <div class="stat-label">Research Frameworks Used</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">₹0</div>
+      <div class="stat-label">Cost — Completely Free</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header">
+    <div class="section-tag reveal">💬 Student Stories</div>
+    <h2 class="section-title reveal">People who found their <em>path</em></h2>
+    <p class="section-sub reveal">Real students. Real results. Real clarity.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">I spent 2 years aimlessly switching between courses online. Career Crafter gave me a clear direction in one afternoon. I landed my first UX role within 4 months of following the roadmap.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">P</div>
+        <div>
+          <div class="testi-name">Priya Mehta</div>
+          <div class="testi-role">UX Designer, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">The skill gap analysis was a wake-up call in the best way. I finally knew exactly what to learn and in what order. Went from a confused CS student to a Data Analyst job in 6 months.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">A</div>
+        <div>
+          <div class="testi-name">Arjun Sharma</div>
+          <div class="testi-role">Data Analyst, Pune</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">I was completely lost after my B.Tech. The assessment told me I should explore Product Management — I'd never even considered it. Now I'm a PM at a startup and I love my job.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">S</div>
+        <div>
+          <div class="testi-name">Sneha Iyer</div>
+          <div class="testi-role">Product Manager, Mumbai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS PREVIEW -->
+<section id="careers-preview">
+  <div class="careers-header">
+    <div class="section-tag reveal">🚀 Explore Careers</div>
+    <h2 class="section-title reveal">High-growth careers <em>waiting</em> for you</h2>
+    <p class="section-sub reveal">Browse detailed roadmaps, skill requirements, and salary data for India's most in-demand tech careers.</p>
+  </div>
+  <div class="careers-grid">
+    <a class="career-card reveal" href="careers.html">
+      <div class="career-icon" style="background:#EEEDFB">🤖</div>
+      <div class="career-title">AI Engineer</div>
+      <div class="career-desc">Build intelligent systems and machine learning models that power the future.</div>
+      <div class="career-growth">📈 40% growth expected · ₹8L–₹35L/yr</div>
+    </a>
+    <a class="career-card reveal" href="careers.html">
+      <div class="career-icon" style="background:#DBEAFE">🌐</div>
+      <div class="career-title">Web Developer</div>
+      <div class="career-desc">Design and build modern websites and web applications used by millions.</div>
+      <div class="career-growth">📈 23% growth · ₹4L–₹25L/yr</div>
+    </a>
+    <a class="career-card reveal" href="careers.html">
+      <div class="career-icon" style="background:#DCFCE7">📊</div>
+      <div class="career-title">Data Scientist</div>
+      <div class="career-desc">Turn raw data into insights that drive business decisions and strategy.</div>
+      <div class="career-growth">📈 36% growth · ₹5L–₹30L/yr</div>
+    </a>
+    <a class="career-card reveal" href="careers.html">
+      <div class="career-icon" style="background:#FEF3C7">🔒</div>
+      <div class="career-title">Cybersecurity Analyst</div>
+      <div class="career-desc">Protect systems and networks from the ever-growing threat landscape.</div>
+      <div class="career-growth">📈 33% growth · ₹5L–₹28L/yr</div>
+    </a>
+    <a class="career-card reveal" href="careers.html">
+      <div class="career-icon" style="background:#FEF2F2">🎮</div>
+      <div class="career-title">Game Developer</div>
+      <div class="career-desc">Create immersive games for PC, mobile and consoles using cutting-edge engines.</div>
+      <div class="career-growth">📈 35% growth · ₹4L–₹20L/yr</div>
+    </a>
+    <a class="career-card reveal" href="careers.html">
+      <div class="career-icon" style="background:#F3F0FF">🎨</div>
+      <div class="career-title">UX / UI Designer</div>
+      <div class="career-desc">Craft beautiful, intuitive digital experiences that people actually enjoy using.</div>
+      <div class="career-growth">📈 25% growth · ₹3.5L–₹20L/yr</div>
+    </a>
+  </div>
+  <div style="text-align:center">
+    <a href="careers.html" class="btn-secondary">View All 10+ Careers →</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-layout">
+    <div>
+      <div class="section-tag reveal">❓ FAQ</div>
+      <h2 class="section-title reveal">Common <em>questions</em></h2>
+      <p class="section-sub reveal">Can't find your answer? Use our AI chatbot — it's available 24/7 on every page.</p>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal">
+        <div class="faq-q">Is Career Crafter completely free? <span class="faq-arrow">+</span></div>
+        <div class="faq-a">Yes — 100% free. Every feature including the career assessment, personalised roadmaps, skill gap analysis, goal tracker, and AI chatbot is completely free to use. No credit card required.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Is this suitable for freshers and students? <span class="faq-arrow">+</span></div>
+        <div class="faq-a">Absolutely. Career Crafter is built specifically for students, freshers, and anyone feeling lost about their career direction. You don't need any prior work experience to get started.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">How is this different from LinkedIn or Naukri? <span class="faq-arrow">+</span></div>
+        <div class="faq-a">Those platforms help you apply for jobs once you know what you want. Career Crafter helps you figure out what you want, build the skills to get there, and then go apply. Think of us as the step that comes before the job board.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">What is the career assessment based on? <span class="faq-arrow">+</span></div>
+        <div class="faq-a">Our 40-question assessment is based on three peer-reviewed research frameworks: Holland's RIASEC Vocational Interest Theory (1959), Gardner's Multiple Intelligences Theory (1983), and the O*NET Interest Profiler developed by the US Department of Labor.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Can I change my career path after I start? <span class="faq-arrow">+</span></div>
+        <div class="faq-a">Yes! Your roadmap is fully flexible. You can retake the assessment anytime, explore different career paths, and update your goals whenever your direction changes. There are no lock-ins.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Is my data private and secure? <span class="faq-arrow">+</span></div>
+        <div class="faq-a">Your data is stored locally in your browser using localStorage — it never leaves your device or gets sent to any server. Each user's data is stored separately and only accessible to them after logging in.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="aboutus">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag reveal">👋 About Us</div>
+      <h2 class="section-title reveal">Built by students, <em>for students</em></h2>
+      <p class="section-sub reveal" style="margin-bottom:1rem">Career Crafter was born out of a simple frustration — too many talented students in India have no idea what career to pursue, which skills to build, or where to even start.</p>
+      <p style="font-size:.9rem;color:var(--muted);line-height:1.7" class="reveal">We built Career Crafter to be the guidance counsellor that most of us never had — one that's grounded in real research, gives honest answers, and actually helps you take action.</p>
+      <div class="about-values">
+        <div class="value-card reveal">
+          <div class="value-icon">🔬</div>
+          <div class="value-title">Research-Driven</div>
+          <div class="value-desc">Every feature is grounded in peer-reviewed psychology and vocational science.</div>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🇮🇳</div>
+          <div class="value-title">Made for India</div>
+          <div class="value-desc">Built with Indian students, universities, and the Indian job market in mind.</div>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🔓</div>
+          <div class="value-title">Always Free</div>
+          <div class="value-desc">Career clarity should not have a price tag. Everything on Career Crafter is free.</div>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">⚡</div>
+          <div class="value-title">Action-Focused</div>
+          <div class="value-desc">We give you a concrete plan to follow, not just vague advice and personality labels.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image-placeholder reveal">
+      <div class="big-icon">🎯</div>
+      <h3 style="font-family:'Instrument Serif',serif;font-size:1.4rem;color:var(--ink);letter-spacing:-0.02em">Our Mission</h3>
+      <p>To make career clarity accessible to every student in India — regardless of college, city, or background.</p>
+      <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.6rem;width:100%">
+        <div style="background:var(--card);border-radius:10px;padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;border:1px solid var(--border)">
+          <span style="font-size:1.1rem">🧠</span>
+          <span style="font-size:.82rem;color:var(--muted)">Holland RIASEC + Gardner MI frameworks</span>
+        </div>
+        <div style="background:var(--card);border-radius:10px;padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;border:1px solid var(--border)">
+          <span style="font-size:1.1rem">📍</span>
+          <span style="font-size:.82rem;color:var(--muted)">Built in Pune, Maharashtra, India 🇮🇳</span>
+        </div>
+        <div style="background:var(--card);border-radius:10px;padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;border:1px solid var(--border)">
+          <span style="font-size:1.1rem">🎓</span>
+          <span style="font-size:.82rem;color:var(--muted)">Designed for engineering & science students</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Your future career is <em>waiting</em> for you to claim it</h2>
+  <p>Take the free assessment today. Get your personalised roadmap in under 15 minutes.</p>
+  <a href="choose-role.html" class="btn-primary">Get Started — It's Free →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="index.html">
+        <div class="nav-logo-icon">🎯</div>
+        Career<span>Crafter</span>
+      </a>
+      <p class="footer-tagline">India's science-backed career guidance platform. Find your path with clarity, not confusion.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="assessment.html">Career Assessment</a></li>
+        <li><a href="roadmap.html">Roadmaps</a></li>
+        <li><a href="careers.html">Emerging Careers</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#aboutus">About Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Career Crafter. Made with ❤️ in Pune, India 🇮🇳</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#aboutus">About</a>
+    </div>
+  </div>
+</footer>
+
+<script src="chatbot.js"></script>
+<script>
+// ── Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+// Close menu on outside click
+document.addEventListener('click', e => {
+  if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMenu();
+});
+
+// ── Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+// ── FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ── Smooth redirect for Get Started buttons (check if logged in)
+document.querySelectorAll('a[href="choose-role.html"]').forEach(btn => {
+  btn.addEventListener('click', e => {
+    if (localStorage.getItem('cc_loggedIn')) {
+      e.preventDefault();
+      window.location.href = 'dashboard.html';
+    }
+  });
+});
+</script>
+
+<!-- ══ TUBES INTERACTIVE 3D BACKGROUND ══ -->
+<script type="module">
+// Global reference so randomiseTubes() can access it
+let _tubesApp = null;
+
+// Colour palette sets that look great with the dark theme
+const COLOUR_PALETTES = [
+  { tubes: ['#7B6FF0','#2ecc8a','#9b8bfc'], lights: ['#a78bfa','#2ecc8a','#7B6FF0','#3aa8d8'] },
+  { tubes: ['#f967fb','#53bc28','#6958d5'], lights: ['#83f36e','#fe8a2e','#ff008a','#60aed5'] },
+  { tubes: ['#00ffcc','#ff006e','#8338ec'], lights: ['#06d6a0','#ef476f','#ffd166','#118ab2'] },
+  { tubes: ['#ff4d6d','#48cae4','#ffd166'], lights: ['#f72585','#4361ee','#4cc9f0','#7209b7'] },
+  { tubes: ['#39ff14','#ff073a','#0ff0fc'], lights: ['#39ff14','#ff073a','#ffff00','#0ff0fc'] },
+  { tubes: ['#e040fb','#40c4ff','#69f0ae'], lights: ['#e040fb','#40c4ff','#ffeb3b','#ff5722'] },
+];
+let _paletteIndex = 0;
+
+
+  window.randomiseTubes = function(e) {
+  // Don't fire if clicked on a link or button
+if (e && e.target && (e.target.closest('a') || e.target.closest('button'))) return;
+  if (!_tubesApp) return;
+  _paletteIndex = (_paletteIndex + 1) % COLOUR_PALETTES.length;
+  const p = COLOUR_PALETTES[_paletteIndex];
+  _tubesApp.tubes.setColors(p.tubes);
+  _tubesApp.tubes.setLightsColors(p.lights);
+}
+
+(async () => {
+  try {
+    const canvas = document.getElementById('tubes-canvas');
+    if (!canvas) { console.warn('tubes-canvas not found'); return; }
+
+    function sizeCanvas() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    sizeCanvas();
+    window.addEventListener('resize', sizeCanvas);
+
+    // Load the threejs-components tubes library from jsDelivr CDN
+    const { default: TubesCursor } = await import(
+      'https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js'
+    );
+
+    // ✅ NEW: Check if library loaded correctly
+    console.log('TubesCursor value:', TubesCursor);
+    if (typeof TubesCursor !== 'function') {
+      throw new Error('TubesCursor is not a function — the CDN module did not export correctly');
+    }
+
+    // Initialise with our brand colour palette
+    _tubesApp = TubesCursor(canvas, {
+      tubes: {
+        colors: COLOUR_PALETTES[0].tubes,
+        lights: {
+          intensity: 220,
+          colors:    COLOUR_PALETTES[0].lights
+        }
+      }
+    });
+
+    // Mark canvas and hero as loaded → triggers CSS fade-in
+    canvas.classList.add('visible');
+    canvas.style.pointerEvents = 'auto'; // enable mouse tracking for Three.js
+    const hero = document.getElementById('hero');
+    if (hero) {
+      hero.classList.add('tubes-loaded');
+      hero.style.cursor = 'crosshair';
+    }
+
+    console.log('✅ TubesCursor loaded successfully');
+
+  } catch (err) {
+    console.warn('TubesCursor failed to load — falling back to static background:', err);
+    // Graceful fallback: hide canvas, show gradient background on hero
+    const canvas = document.getElementById('tubes-canvas');
+    if (canvas) canvas.style.display = 'none';
+    const hero = document.getElementById('hero');
+    if (hero) {
+      hero.style.background = 'radial-gradient(ellipse 80% 80% at 50% 0%, rgba(91,79,232,0.25) 0%, transparent 70%), #05050A';
+      hero.style.cursor = 'default';
+    }
+  }
+})();
+</script>
+</body>
+</html>
